@@ -1,45 +1,45 @@
-# นาฬิกาหมากรุกด้วย Arduino
+# Arduino Chess Clock
 
-โปรเจกต์นาฬิกาหมากรุกสำหรับผู้เล่น 2 คน ใช้บอร์ด Arduino Uno R3 ร่วมกับจอ LCD และปุ่มกด เพื่อควบคุมเวลาของผู้เล่นแต่ละฝ่าย โดยมีแนวทางต่อยอดให้เชื่อมต่อกับ Python สำหรับบันทึกตาเดินและถ่ายภาพกระดานเพื่อวิเคราะห์เกมภายหลัง
+A two-player chess clock built with an Arduino Uno R3, an LCD, and physical buttons to control each player's time. A future Python integration could log moves and photograph the board for later game analysis.
 
-## ฟีเจอร์หลัก
+## Key Features
 
-- แสดงเวลาคงเหลือของผู้เล่นทั้งสองฝ่ายบนจอ LCD ขนาด 16×2 ในรูปแบบ `MM:SS` พร้อมสัญลักษณ์บอกฝ่ายที่กำลังจับเวลา
-- เลือกฝ่ายที่กำลังจับเวลาผ่านปุ่มเพิ่มเติม: ปุ่มที่ขา `A1` เริ่มนับเวลาของผู้เล่น 1 และปุ่มที่ขา `A2` เริ่มนับเวลาของผู้เล่น 2
-- ตั้งเวลาเริ่มต้นแยกสำหรับผู้เล่นแต่ละฝ่ายได้ตั้งแต่ 1–99 นาที โดยค่าเริ่มต้นคือฝ่ายละ 5 นาที
-- เปิดเมนูตั้งเวลาด้วยปุ่ม `SELECT` เลือกผู้เล่นด้วย `LEFT` / `RIGHT` ปรับเวลาด้วย `UP` / `DOWN` และกด `SELECT` อีกครั้งเพื่อกลับสู่หน้าจอนาฬิกา
-- หยุดจับเวลาชั่วคราวด้วยปุ่ม `UP` ขณะอยู่ที่หน้าจอนาฬิกา และเลือกฝ่ายด้วยปุ่ม `A1` หรือ `A2` เพื่อจับเวลาต่อ
-- แสดงข้อความจบเกมและระบุผู้แพ้เมื่อเวลาหมด จากนั้นกด `SELECT` เพื่อรีเซ็ตเกม
+- Shows both players' remaining time in `MM:SS` format on a 16×2 LCD, with an indicator for the active player.
+- Uses two dedicated buttons to select whose timer runs. The button on `A1` starts Player 1's timer, and the button on `A2` starts Player 2's timer.
+- Lets each player set a starting time from 1 to 99 minutes, with a default of 5 minutes per player.
+- Press `SELECT` to open the time settings. Pick a player with `LEFT` or `RIGHT`, adjust their time with `UP` or `DOWN`, and press `SELECT` again to return to the clock.
+- Press `UP` on the clock screen to pause the timer, then press the button on `A1` or `A2` to resume timing that player.
+- Shows a game-over message and identifies the losing player when time runs out. Press `SELECT` to reset the game.
 
-## เทคโนโลยีที่ใช้
+## Hardware and Technologies
 
-| เทคโนโลยี / อุปกรณ์ | หน้าที่ |
+| Hardware or technology | Role |
 | --- | --- |
-| Arduino Uno R3 | บอร์ดไมโครคอนโทรลเลอร์เป้าหมายสำหรับควบคุมนาฬิกาและรับค่าปุ่มกด |
-| Arduino C/C++ | ภาษาที่ใช้เขียนสเก็ตช์ `perfect-chess-clock.ino` |
-| ไลบรารี `LiquidCrystal` | ควบคุมจอ LCD ขนาด 16×2 โดยกำหนดขาเป็น `8, 9, 4, 5, 6, 7` ตามลำดับในโค้ด |
-| ปุ่มบนแผง LCD และปุ่มเพิ่มเติม 2 ปุ่ม | อ่านปุ่มเมนูผ่าน `A0` และปุ่มเลือกผู้เล่นผ่าน `A1` / `A2` |
-| ฟังก์ชัน `millis()` ของ Arduino | ใช้คำนวณเวลาที่ผ่านไปและเวลาคงเหลือของผู้เล่น |
+| Arduino Uno R3 | Target microcontroller board for running the clock and reading button input |
+| Arduino C/C++ | Language used in the `perfect-chess-clock.ino` sketch |
+| `LiquidCrystal` library | Drives the 16×2 LCD using pins `8, 9, 4, 5, 6, 7` in that order in the sketch |
+| LCD keypad buttons and two additional buttons | Reads menu buttons through `A0` and player buttons through `A1` and `A2` |
+| Arduino `millis()` function | Measures elapsed time to calculate each player's remaining time |
 
-## โครงสร้างโปรเจกต์
+## Project Structure
 
 ```text
 chess-clock-project/
-├── README.md                # ภาพรวม ฟีเจอร์ และเอกสารอ้างอิงของโปรเจกต์
-└── perfect-chess-clock.ino   # โค้ดนาฬิกา เมนูตั้งเวลา ปุ่มกด และการแสดงผล LCD
+├── README.md                # Project overview, features, and references
+└── perfect-chess-clock.ino   # Clock logic, settings menu, button input, and LCD output
 ```
 
-## เอกสารที่เกี่ยวข้อง
+## Related Documentation
 
-- [ซอร์สโค้ดนาฬิกาหมากรุก](perfect-chess-clock.ino) — รายละเอียดการกำหนดขา การจับเวลา และการควบคุมเกม
-- [เอกสาร Arduino Uno R3](https://docs.arduino.cc/hardware/uno-rev3/) — ข้อมูลบอร์ดและผังขา
-- [เอกสารไลบรารี LiquidCrystal](https://docs.arduino.cc/libraries/liquidcrystal/) — การใช้งานจอ LCD
-- [เอกสารฟังก์ชัน millis()](https://docs.arduino.cc/language-reference/en/functions/time/millis/) — การอ่านเวลาที่ผ่านไปตั้งแต่บอร์ดเริ่มทำงาน
+- [Chess clock source code](perfect-chess-clock.ino) — Pin assignments, timing logic, and game controls.
+- [Arduino Uno R3 documentation](https://docs.arduino.cc/hardware/uno-rev3/) — Board specifications and pinout.
+- [LiquidCrystal documentation](https://docs.arduino.cc/libraries/liquidcrystal/) — Using the LCD.
+- [Arduino millis() reference](https://docs.arduino.cc/language-reference/en/functions/time/millis/) — Reading the time elapsed since the board started.
 
-## สถานะโปรเจกต์
+## Project Status
 
-โค้ดในคลังปัจจุบันเป็นส่วนของนาฬิกาบน Arduino ซึ่งมีการแสดงเวลา ตั้งเวลา เลือกฝ่าย หยุดเวลา และรีเซ็ตเกมแล้ว
+The repository contains the Arduino chess clock sketch, including the display, time settings, player selection, pause, and reset controls.
 
-การเชื่อมต่อกับ Python เพื่อบันทึกตาเดิน ถ่ายภาพกระดานในแต่ละตา และจัดเก็บข้อมูลสำหรับวิเคราะห์เกม เป็นแนวทางพัฒนาต่อตามแนวคิดเดิมของโปรเจกต์ โดยยังไม่มีโค้ด Python หรือการสื่อสารผ่าน Serial ในคลังนี้ นอกจากนี้ยังไม่มีเอกสารการต่อวงจรหรือผลการทดสอบบนฮาร์ดแวร์แนบไว้
+Python move logging, board photography after each move, and data storage for game analysis are future extensions of the original concept. Python code, serial communication, wiring documentation, and hardware test results have yet to be added.
 
-**เจ้าของโปรเจกต์:** [trynabe](https://github.com/trynabe)
+**Project owner** — [trynabe](https://github.com/trynabe)
